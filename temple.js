@@ -25,8 +25,8 @@ b.addEventListener('click',e=>{e.stopPropagation();if(open===n&&(was||e.detail==
 return Object.assign(n,{el,b})});
 const show=n=>{if(open)open.b.setAttribute('aria-expanded','false');open=n;n.b.setAttribute('aria-expanded','true');
 note.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><h3>${n.t}</h3><p>${n.p}</p>${n.he?`<p class="he" lang="he" dir="rtl">${n.he}</p>`:''}${n.q?`<p class="q">${n.q}</p>`:''}<p class="src">${n.s}</p>`;
-note.className='tmn'+(n.sx>W/2?' l':'')+(n.sy>hd+(H-hd)*.42?' up':'');note.hidden=false;note.scrollTop=0;note.querySelector('.x').onclick=e=>{e.stopPropagation();hide(true)};hint.classList.add('go');kick()};
-const hide=back=>{if(!open)return;const b=open.b;b.setAttribute('aria-expanded','false');open=null;note.hidden=true;if(back===true)b.focus({preventScroll:true});kick()};
+note.className='tmn'+(n.sx>W/2?' l':'')+(n.sy>hd+(H-hd)*.42?' up':'');note.hidden=false;D.body.classList.add('tmo');note.scrollTop=0;note.querySelector('.x').onclick=e=>{e.stopPropagation();hide(true)};hint.classList.add('go');kick()};
+const hide=back=>{if(!open)return;const b=open.b;b.setAttribute('aria-expanded','false');open=null;note.hidden=true;D.body.classList.remove('tmo');if(back===true)b.focus({preventScroll:true});kick()};
 pin.addEventListener('click',e=>{if(!e.target.closest('.tmn'))hide()});
 addEventListener('keydown',e=>{if(e.key==='Escape')hide(true)});
 hint.textContent=matchMedia('(hover:hover)').matches?'Scroll to go in. Point at a gold ring to learn.':'Scroll to go in. Tap a gold ring to learn.';
