@@ -1,0 +1,27 @@
+/* The Beis HaMikdash scene. It takes the place of the stairs and golden doors (section #doors). */
+.tm{position:relative;height:460svh;background:var(--n)}
+.tm .pin{background:var(--n)}
+.tm canvas,.tm .tm-still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.tm .tm-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--n) 0,var(--n) calc(var(--hd) - 30px),#0f0a0700 calc(var(--hd) + 26px))}.tm .tm-fade::after{content:"";position:absolute;inset:0;opacity:var(--bf,0);background:linear-gradient(#0f0a0700 84%,var(--n))}@media(min-aspect-ratio:1/1){.tm{height:500svh}}
+.tm .sp{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;transition:opacity .35s}
+.tm .sp button{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;touch-action:manipulation}
+.tm .sp button::before{content:"";width:22px;height:22px;border-radius:50%;background:#0f0a0780;box-shadow:0 0 0 3px var(--g),0 1px 9px 2px #000b;transition:transform .2s,background .2s}
+.tm .sp button::after{content:"";position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--g);animation:tmr 3.6s ease-out infinite}
+.tm .sp button:hover::before,.tm .sp button[aria-expanded=true]::before{background:var(--g);transform:scale(1.18)}
+.tm .sp button[aria-expanded=true]::after{animation:none;opacity:0}
+.tm .sp.tall .zone{position:absolute;left:calc(var(--zw)*-.5);top:calc(var(--zh)*-.55);width:var(--zw);height:var(--zh)}
+.tm .sp.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+@keyframes tmr{0%{transform:scale(1);opacity:.9}55%,100%{transform:scale(2.3);opacity:0}}
+.tm .tmn{position:absolute;z-index:5;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));max-height:60svh;overflow:auto;overscroll-behavior:contain;padding:18px 20px;border-radius:18px;background:#fffaf0;color:var(--ink);box-shadow:0 14px 50px #000c;font-size:19px;line-height:1.5}
+.tm .tmn h3{padding-right:48px;font-size:24px;line-height:1.2;margin-bottom:6px}
+.tm .tmn .he{font:700 24px/1.45 "Frank Ruhl Libre","Noto Serif Hebrew",serif;color:#7a4a08;margin-top:10px}
+.tm .tmn .q{margin-top:8px;font-weight:500}
+.tm .tmn .src{border:0;padding:0;margin-top:8px;font-size:16px;color:#5d4a35}
+.tm .tmn .x{position:absolute;right:8px;top:8px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;background:#26180d14;color:var(--ink)}
+.tm .tmh{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 20px;border-radius:99px;background:#0f0a07d9;color:var(--w);font-size:17px;font-weight:500;line-height:1.35;text-align:center;transition:opacity .4s;pointer-events:none}
+.tm .tmh.go{opacity:0}
+.tm-cap{background:var(--n);padding:clamp(34px,6svh,70px) var(--pad) clamp(20px,4svh,40px);text-align:center}
+@media(min-width:861px) and (min-aspect-ratio:1/1){.tm .tmn{left:auto;right:max(4vw,40px);bottom:auto;top:calc(var(--hd) + 5svh);width:min(400px,34vw);max-height:74svh}.tm .tmn.l{right:auto;left:max(4vw,40px)}}
+@media(prefers-reduced-motion:reduce){.tm{height:330svh}.tm .sp button::after{animation:none;opacity:.5;transform:scale(1.5)}}
+@media(max-width:860px),(max-aspect-ratio:1/1){.tm .tmn.up{bottom:auto;top:calc(var(--hd) + 10px)}}
+@media(max-width:860px){.tm .tmn{font-size:18px;line-height:1.45}.tm .tmh{font-size:16px;width:216px;border-radius:22px;padding:9px 14px}body.tmo #gt{visibility:hidden}}
