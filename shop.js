@@ -32,7 +32,7 @@ const AR={av:.7797,ani:1.0703,shema:.6547,lo:.5391,moshia:.7281,al:.6703,shuva:.
 const INK=h=>CR(h,'#f0c23c')>=4.3?'g':CR(h,'#57350f')>=4.3?'b':CR(h,'#ffffff')>=CR(h,'#000000')?'w':'k';
 /* where the design goes on each photo. s size of the photo, a center x, center y, width and turn. The clothes, the tote and two hats are photos with a see-through color, so the cloth can be any color and its folds fall over the letters */
 const V={tee:{B:{s:[540,900],a:[268,388,188,-1.5]},F:{s:[340,567],a:[196,276,40,-3]}},
-hoodie:{B:{s:[540,900],a:[296,425,176,.5]},F:{s:[510,850],a:[306,520,54,0]}},
+hoodie:{B:{s:[540,900],a:[296,425,176,.5]},F:{s:[510,850],a:[306,496,54,0]}},
 sweat:{B:{s:[540,900],a:[316,410,186,0]},F:{s:[600,1000],a:[326,476,58,0]}},
 tote:{B:{s:[580,810],a:[284,540,340,0]}},
 hat:{F:{s:[590,630],a:[288,222,236,0]},B:{s:[590,630],a:[292,322,240,0]}},
@@ -55,7 +55,7 @@ return im(f,x-w/2,y-h/2,w,h,t?` transform="rotate(${t} ${x} ${y})"`:'')};
 window.VIEWS=p=>p==='hat'?['F','B']:V[p].F?['B','F']:['B'];
 window.DRAW=(d,p,c,v)=>{v=v||VIEWS(p)[0];const[w,h]=V[p][v].s,[f,see]=PH(p,c,v),g=C[c],n=g[3].toLowerCase(),a=ART(d,p,c,v),ph=im(f,0,0,w,h),
 l=p==='hat'?(v==='F'?'the Outreach Judaism logo on the front':'Shema Yisrael in Hebrew on the back'):v==='F'?'the small Outreach Judaism logo on the front':d.t+(V[p].F?', on the back':'');
-return`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${N[p]} in ${n}: ${l}">${see?`<rect x="1" y="1" width="${w-2}" height="${h-2}" fill="${g[0]}"/>${v==='F'?ph+a:a+ph}`:ph+a}</svg>`};
+return`<svg viewBox="3 3 ${w-6} ${h-6}" role="img" aria-label="${N[p]} in ${n}: ${l}">${see?`<rect width="${w}" height="${h}" fill="${g[0]}"/>${v==='F'?ph+a:a+ph}`:ph+a}</svg>`};
 /* a product with no price here shows "price to come" */
 /* suggested prices in dollars, before shipping */
 window.PRICE={tee:27,hoodie:45,sweat:38,mug:17,bottle:39,tote:29,phone:28,notebook:26};
@@ -64,6 +64,6 @@ window.SIZES={tee:['S','M','L','XL','2XL','3XL','4XL','5XL'],hoodie:['S','M','L'
 window.GOODS=N;window.COLORS=C;window.HAS=HAS;window.CF=CF;
 /* the product by itself, small, for picking a color */
 const TH={tee:[108,120],hoodie:[108,120],sweat:[108,120],tote:[580,810],hat:[590,560],mug:[660,570],travel:[370,560],bottle:[320,960],phone:[480,820],notebook:[700,590]};
-window.BARE=(p,c)=>{const v=p==='hat'?'F':'B',[w,h]=TH[p],see=PH(p,c,v),cl=p==='tee'||p==='hoodie'||p==='sweat',f=cl?see[0].slice(0,-1)+'T':see[0],[W,H]=cl?TH[p]:V[p][v].s;return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${see[1]?`<rect width="${w}" height="${h}" fill="${C[c][0]}"/>`:''}${im(f,0,0,W,H)}</svg>`};
+window.BARE=(p,c)=>{const v=p==='hat'?'F':'B',[w,h]=TH[p],see=PH(p,c,v),cl=p==='tee'||p==='hoodie'||p==='sweat',f=cl?see[0].slice(0,-1)+'T':see[0],[W,H]=cl?TH[p]:V[p][v].s;return`<svg viewBox="1 1 ${w-2} ${h-2}" aria-hidden="true">${see[1]?`<rect width="${w}" height="${h}" fill="${C[c][0]}"/>`:''}${im(f,0,0,W,H)}</svg>`};
 window.CLOTH=(p,c)=>({tee:C[c][4]?'Cotton blend':'100% cotton',hoodie:'Cotton and polyester blend',sweat:'Cotton and polyester blend',tote:'100% organic cotton',hat:'100% cotton'})[p]||'';
 }
