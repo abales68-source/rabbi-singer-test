@@ -46,13 +46,17 @@ let s1=false,s2=false;const load1=()=>{if(!s1){s1=true;pic('nations',B+'nations.
 const size=()=>{const r=pin.getBoundingClientRect(),h=D.querySelector('.top'),hb=h?h.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(h).paddingBottom)||0):0;W=r.width;H=r.height;hd=Math.max(0,hb);S.style.setProperty('--hd',hd+'px');dpr=Math.min(devicePixelRatio||1,level?1.25:2);if(W*dpr>2560)dpr=2560/W;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)};
 /* where the whole picture sits on the screen: phone shows it all, a wide screen travels down it */
 const cam=(a,b,t)=>{/* a,b: top of the window at the start and the end, on a wide screen */const h=H-hd+10,k=Math.max(W/1080,h/1920),vis=h/k,lim=1920-vis,wide=vis<1180;const top=wide?mix(Math.min(a,lim),Math.min(b,lim),t):Math.min(lim,a?mix(390,150,t):0);return{k,ox:W/2-540*k,oy:hd-10-top*k}};
+/* the first view: opens on the two men up close and waits there, then moves up to the gate */
+const first=()=>{const h=H-hd+10,k=Math.max(W/1080,h/1920),vis=h/k,lim=Math.max(0,1920-vis),wide=vis<1180,t=wide?[.1,.375,.69,.705]:[.08,.26,.61,.62];
+const m=Math.min(lim,1215),g=Math.min(lim,wide?690:150),top=calm?(p<.3?m:g):mix(m,g,smooth(t[0],t[1],p));
+return{t,A:{k,ox:W/2-540*k,oy:hd-10-top*k}}};
 const quad=(tx,C,r,o)=>{gl.bindTexture(gl.TEXTURE_2D,TX[tx]);gl.uniform4f(U.R,(C.ox+r[0]*C.k)/W,(C.oy+r[1]*C.k)/H,r[2]*C.k/W,r[3]*C.k/H);gl.uniform4f(U.C,o.c[0],o.c[1],o.c[2],o.c[3]);const m=o.m||[0,0,0,0];gl.uniform4f(U.M,m[0],m[1],m[2],m[3]);gl.uniform4f(U.F,r[0]/1080,r[1]/1920,r[2]/1080,r[3]/1920);gl.uniform1f(U.k,o.k||0);gl.uniform1f(U.o,o.o===undefined?1:o.o);gl.uniform1f(U.e,o.e||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 const nb=(b,w,h)=>[(b[0]+1)/w,(b[1]+1)/h,(b[2]-2)/w,(b[3]-2)/h];
 const move=(x,y,d,q,side)=>{const z=1.02+(d?q*d*(side?.3:.55):0),far=side?side*q*16:0;return[PX+(x-PX)*z-mx*(6+d*95)+far,PY+(y-PY)*z+(d?q*d*40:0),z]};
 let E=0,Q=0,CC=null,NC=null;
 const paint=()=>{gl.clearColor(.059,.039,.027,1);gl.clear(gl.COLOR_BUFFER_BIT);
-const n=calm?1:smooth(0,.25,p);E=calm?(p<.5?0:1):Math.max(0,Math.min(1,(p-.25)/.35));Q=calm?.4:Math.max(0,Math.min(1,(p-.62)/.38));
-const e=smooth(0,1,E),A=cam(880,690,n),T=cam(0,765,smooth(0,1,Q)),s0=A.k*GS,s=s0*Math.pow(T.k/s0,e),u=(s-s0)/(T.k-s0),cx=mix(A.ox+GX*A.k,T.ox+540*T.k,u),cy=mix(A.oy+GY*A.k,T.oy+960*T.k,u);
+const V1=first(),A=V1.A,P=V1.t;E=calm?(p<.6?0:1):Math.max(0,Math.min(1,(p-P[1])/(P[2]-P[1])));Q=calm?.4:Math.max(0,Math.min(1,(p-P[3])/(1-P[3])));pin.style.setProperty('--bf',E.toFixed(2));
+const e=smooth(0,1,E),T=cam(0,765,smooth(0,1,Q)),s0=A.k*GS,s=s0*Math.pow(T.k/s0,e),u=(s-s0)/(T.k-s0),cx=mix(A.ox+GX*A.k,T.ox+540*T.k,u),cy=mix(A.oy+GY*A.k,T.oy+960*T.k,u);
 CC={k:s,ox:cx-540*s,oy:cy-960*s};const kn=s/GS;NC={k:kn,ox:cx-GX*kn,oy:cy-GY*kn};
 if(ready.nations&&E<1){const z=[-mx*6-12,-20,1104,1962.7];quad('nations',NC,z,{c:[0,0,1,1]})}
 const o=smooth(.2,.5,E),fe=.2*(1-u);
