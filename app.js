@@ -186,8 +186,8 @@ D.addEventListener('pointerdown',e=>{if(!$('gtp').hidden&&!$('gt').contains(e.ta
 
 /* the shop: one product at a time. Pick the product on top, then its design, color and size */
 {const DS=window.SHOP.flatMap(g=>g[2]),find=k=>DS.find(d=>d.k===k),fits=p=>DS.filter(d=>(p==='hat')===!!d.only);
-let p='hoodie',k='av',c=CF('hoodie','navy'),z='',al=false;const ST={};
-const pics={hat:'logo'},open1={tee:'verse',hoodie:'av',sweat:'question',mug:'almah',travel:'one',bottle:'ask',tote:'ten',phone:'home',notebook:'book',hat:'logo'};
+let p='tee',k='av',c=CF('tee','navy'),z='',al=false,vw='';const ST={};
+const open1={tee:'av',hoodie:'shema',sweat:'al',mug:'moshia',travel:'lo',bottle:'ani',tote:'moshia',phone:'av',notebook:'shuva',hat:'logo'};
 const chips=()=>Object.keys(GOODS).map(g=>`<button type="button" data-p="${g}" aria-pressed="${g===p}"><span>${DRAW(find(open1[g]),g,CF(g,find(open1[g]).c))}</span>${GOODS[g]}</button>`).join('');
 const groups=()=>window.SHOP.map(g=>[g[0],g[2].filter(d=>(p==='hat')===!!d.only)]).filter(g=>g[1].length).map(g=>`<h3>${g[0]}</h3>${g[1].map(d=>`<button type="button" data-k="${d.k}" aria-pressed="${d.k===k}">${d.t}</button>`).join('')}`).join('');
 /* twelve colors first, and all of them on a press. Each one shows the product in that color */
@@ -195,7 +195,7 @@ const dot=x=>`<button type="button" data-c="${x}" aria-pressed="${x===c}" aria-l
 const dots=()=>{const L=HAS[p],few=L.length>14&&!al;if(few){const f=L.slice(0,12);if(!f.includes(c))f[11]=c;return row(f)+`<button type="button" class="spa" data-all="1">Show all ${L.length} colors</button>`}
 const b=L.filter(x=>COLORS[x][4]);return(b.length?`<h3>100% cotton</h3>${row(L.filter(x=>!COLORS[x][4]))}<h3>Cotton blends</h3>${row(b)}`:row(L))+(L.length>14?'<button type="button" class="spa" data-all="0">Show fewer colors</button>':'')};
 const paint=()=>{const d=find(k),n=fits(p),sz=SIZES[p];
-$('spm').innerHTML=DRAW(d,p,c);$('spt').textContent=GOODS[p];$('spp').innerHTML=PRICE[p]?`<b>$${PRICE[p]}</b> plus shipping`:'Price to come';
+const VW=VIEWS(p);if(!VW.includes(vw))vw=VW[0];$('spm').innerHTML=`<div class="spb">${DRAW(d,p,c,vw)}</div>${VW.length>1?`<div class="spv" role="group" aria-label="Front or back">${VW.map(x=>`<button type="button" data-v="${x}" aria-pressed="${x===vw}">${DRAW(d,p,c,x)}<span>${x==='F'?'Front':'Back'}</span></button>`).join('')}</div>`:''}<p class="spk">Mock-up: our design on the printer’s own photo.</p>`;$('spt').textContent=GOODS[p];$('spp').innerHTML=PRICE[p]?`<b>$${PRICE[p]}</b> plus shipping`:'Price to come';
 $('spw').innerHTML=`<b>${d.t}</b><span>${d.w} <a href="#${d.l}">Where it comes from</a></span>`;
 $('spd').firstChild.textContent=d.t;$('spl').innerHTML=groups();$('spg').hidden=n.length<2;
 $('spcn').textContent=COLORS[c][3];$('spm2').textContent=CLOTH(p,c);$('spc').innerHTML=dots();
@@ -203,14 +203,14 @@ $('sps').hidden=!sz;if(sz){$('spsl').textContent=p==='phone'?'Phone':'Size';$('s
 $('spo').textContent=sz&&sz.length>1&&!z?(p==='phone'?'Pick your phone':'Pick a size'):'Order';
 };
 const keep=()=>{ST[p]=[k,c,z]};
-const go=q=>{keep();p=q;const d=find(open1[p]);[k,c,z]=ST[p]||[d.k,CF(p,d.c),SIZES[p]&&SIZES[p].length===1?SIZES[p][0]:''];if(!ST[p]&&p!=='hat'&&ST._k)k=ST._k;paint();[...$('spn').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
+const go=q=>{keep();p=q;vw='';const d=find(open1[p]);[k,c,z]=ST[p]||[d.k,CF(p,d.c),SIZES[p]&&SIZES[p].length===1?SIZES[p][0]:''];if(!ST[p]&&p!=='hat'&&ST._k)k=ST._k;paint();[...$('spn').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
 $('sh').innerHTML=`<div class="spn" id="spn" role="group" aria-label="Products">${chips()}</div><div class="sp1"><div class="mk" id="spm"></div><div class="spi"><h2 id="spt" aria-live="polite"></h2><p class="spp" id="spp"></p><p class="spm2" id="spm2"></p><div class="spf" id="spg"><b id="spdl">Design</b><button type="button" id="spd" aria-expanded="false" aria-controls="spl"><span></span><i aria-hidden="true"></i></button><div id="spl" role="group" aria-labelledby="spdl" hidden></div></div><p class="spw" id="spw"></p><div class="spf"><p><b>Color</b> <span id="spcn"></span></p><div id="spc" role="group" aria-label="Color"></div></div><div class="spf" id="sps"><p><b id="spsl"></b> <span id="spsn"></span></p><div class="spz" id="spz" role="group" aria-label="Size"></div></div><button class="btn wide" id="spo" type="button"></button></div></div>`;
 const list=on=>{$('spl').hidden=!on;$('spd').setAttribute('aria-expanded',on);if(on){const s=$('spl').querySelector('[aria-pressed=true]');if(s){$('spl').scrollTop=Math.max(0,s.offsetTop-90);s.focus({preventScroll:true})}}};
 D.addEventListener('pointerdown',e=>{if(!$('spl').hidden&&!$('spg').contains(e.target))list(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('spl').hidden){list(false);$('spd').focus()}});
 const back=(q,f)=>{const s=document.activeElement;f();const n=$('sh').querySelector(q);if(n)n.focus({preventScroll:true})};
 $('sh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D1=b.dataset;
 if(b.id==='spd')list($('spl').hidden);else if(D1.k){k=D1.k;if(p!=='hat')ST._k=k;list(false);paint();$('spd').focus({preventScroll:true})}
-else if(D1.all){al=D1.all==='1';paint();const n=$('spc').querySelector(al?'[aria-pressed=true]':'.spa');n.focus({preventScroll:al});if(!al)n.scrollIntoView({block:'center'})}else if(D1.p){list(false);al=false;go(D1.p)}else if(D1.c)back(`#spc [data-c="${D1.c}"]`,()=>{c=D1.c;paint()});else if(D1.z)back(`#spz [data-z="${D1.z}"]`,()=>{z=D1.z;paint()});
+else if(D1.all){al=D1.all==='1';paint();const n=$('spc').querySelector(al?'[aria-pressed=true]':'.spa');n.focus({preventScroll:al});if(!al)n.scrollIntoView({block:'center'})}else if(D1.p){list(false);al=false;go(D1.p)}else if(D1.c)back(`#spc [data-c="${D1.c}"]`,()=>{c=D1.c;paint()});else if(D1.v)back(`#spm [data-v="${D1.v}"]`,()=>{vw=D1.v;paint()});else if(D1.z)back(`#spz [data-z="${D1.z}"]`,()=>{z=D1.z;paint()});
 else if(b.id==='spo'){if(SIZES[p]&&!z){say(p==='phone'?'Pick your phone first.':'Pick a size first.');const f=$('spz').querySelector('button,select');if(f)f.focus()}else say(`Your pick: ${GOODS[p]}, ${COLORS[c][3].toLowerCase()}${z?', '+z:''}. Ordering gets connected later. Nothing was ordered.`)}});
 $('sh').addEventListener('change',e=>{if(e.target.closest('#spz')){z=e.target.value;back('#spz select',paint)}});
 paint()}
