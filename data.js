@@ -126,24 +126,33 @@ window.OWN=[
 ['iBHPco6vJFo','Hot Debate: How the Church Rewrote Isaiah 53 so you think it’s about Jesus!','Isaiah 53','46,000'],
 ['RmRTJ6pWoMU','Jesus Cannot Die for Your Sins!','Sin and forgiveness','45,000']];
 
-/* Full-length videos. Views December 23, 2026 */
-window.YEAR=[
-['bClik35-2VI','It’s Happening Now! 5787, Daniel 12:12: Islam, Christianity, Gog War & Messiah','24:42','207,000'],
-['CeZxdF9Ktrs','Christian Presses Rabbi Singer on Third Temple! Jesus, Paul & Donald Trump?','1:00:43','106,000'],
-['F8Xu75MoVS0','Is Jesus the Messiah? Christian Presses Rabbi Singer, Watch What Happens','1:05:15','103,000'],
-['yfekjaMhxnw','Student Challenges Rabbi Singer: Prove Jesus Can’t Be God','10:51','93,000','question'],
-['gHDoScikkCE','Christian Claims Isaiah Proves the Trinity. Rabbi Singer Exposes the Error!','20:52','85,000'],
-['otk9L7YS0ZQ','Catholic Bishop: “Judaism Is False and Church Rejects Israel!” Rabbi Singer Responds','17:50','72,000'],
-['CStsi-WxmsI','Outrageous Priest! Jews Are Worse Than Muslims Because They Reject Jesus!','11:41','68,000'],
-['4evL4lvuB_I','Reform Judaism is Facing an Existential Crisis!','26:23','67,000'],
-['9l-TbSmBAEk','Rabbi Singer Reveals: Ezekiel’s Gog Prophecy Is Unfolding Now','32:01','65,000']];
-window.CLASSIC=[
-['fSDytNu73Hg','The Jewish Messiah: Why We Reject Jesus','3:17','311,000'],
-['DaDRPJ8dPqE','Who invented the Trinity? What happened at the Council of Nicaea?','8:04','178,000'],
-['chdkkSViRUc','Audience challenges Rabbi Tovia Singer: ‘Name a Christian corruption of Jewish and Christian Bible’','13:31','149,000'],
-['nccgvYFOw7k','What Will the Messiah do in the Third Temple?','17:07','135,000'],
-['2P1cCQI8ho8','Do You Want to Convert to Judaism? Watch Rabbi Tovia Singer Explore This Spiritual Journey','39:00','117,000'],
-['XBSOaeIkzMc','Isaiah 24-27: The Final Apocalypse is Near!','58:08','69,000']];
+/* Full-length videos, read on his YouTube channel December 28, 2026, 1:12 PM New York time.
+   NEWEST: in order of release, newest first; the first one is the large one. To add a new video, put its line on top.
+   POPULAR: his most watched full-length videos of all time, in order of views.
+   [YouTube id, title, length, line under it] */
+window.NEWEST=[
+['pW7ECJCFNhk','Christianity and Islam Are Setting the Stage for the Messiah!','33:56','Newest video'],
+['HvrrtTERjTM','הסוד האפל של חג המולד כתוב במפורש בתנ״ך!','9:22','In Hebrew'],
+['YdWlUkOsZX0','Were the Nazis Christians? Rabbi Singer Explores the Dark History with Chassidim','8:58',''],
+['RlwW03d6W_k','Massive Breakthrough Just Happened on the Temple Mount!','45:26','With Parsha Inspired'],
+['2LNrvnNdalo','Rabbi Singer with Chassidim: The Coming Redemption and the Mission to Convert Jews','54:05',''],
+['i4PSMX39Rsw','שלב אחר שלב: מה עתיד להתרחש באחרית הימים','11:52','In Hebrew'],
+['LE3-9E2iu88','He Hated Jews. Now He Defends Israel','28:55','An interview with Rabbi Singer'],
+['_ax3ndl8c6I','Why Are “The Jews” So Often the Villains in John’s Gospel?','12:17',''],
+['3Rnf_PWoHJo','Messianic Prophecies Unfolding Now! Final War and What Comes Next','57:39','With Stand Tall Israel']];
+window.POPULAR=[
+['w5pwwh5io9I','Do Jews Believe Mohammad Was a Prophet, and Is the Quran Anti-Semitic?','48:34','442,000 views'],
+['PT6xFdQMF6E','Powerful Nashville Debate! Is Jesus the Jewish Messiah?','2:03:25','420,000 views'],
+['a6oS9N0hJTY','Adon Olam (Eternal Master), Jewish Prayer Song','3:25','362,000 views'],
+['kRVD4NT7RnI','Sparks Fly When “Believer in Yeshua” Confronts Rabbi Singer!','38:10','332,000 views'],
+['fSDytNu73Hg','The Jewish Messiah: Why We Reject Jesus','3:17','311,000 views'],
+['OY5_DNL6X1Y','Is Jesus the Messiah? Debate in Sydney, Australia!','1:57:59','279,000 views'],
+['A9lWCNRLkQE','Angry Christian Lashes Out: “You’re a Liar!” Rabbi Singer Responds','32:19','264,000 views'],
+['sERq8WENkD4','Why Doesn’t Rabbi Singer Criticize Islam as Severely as Christianity?','4:10','259,000 views'],
+['fcYljMZ0ARA','Former Muslim Tries to Convert Rabbi Singer to Christianity at the Kotel!','22:40','255,000 views'],
+['WCqKVPFy318','Rabbi Tovia Singer and Reverend Jim Cantelon Debate','1:23:03','212,000 views'],
+['bClik35-2VI','It’s Happening Now! 5787, Daniel 12:12: Islam, Christianity, Gog War & Messiah','24:42','208,000 views'],
+['REb8HNM1z6E','Why Does the Quran Call the Jews “Apes”? Rabbi Singer Responds','15:34','204,000 views']];
 
 window.DOORS=[
 ['I am a Jew who found Jesus','Your questions are welcome here.',[['JiBGqTZfCkY','Rabbi Singer Helps a Man Struggling to Leave Christianity','14 min'],['uzfc4u_zeeM','The Church Converted These Jews. Now They’re Coming Back!','7 min'],['GYCpYOkdECs','My Christian Family Rejects Me for Becoming a Jew. What Do I Do?','24 min']]],

@@ -10,11 +10,11 @@ const at=o=>{const x=window.OLD[o]||o;return `href="${url(x)}"${url(x)[0]==='#'?
 const PB='<span class="pb"><svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0l20 12L0 24z" fill="#241500"/></svg></span>';
 
 /* full-length videos */
-const Y=window.YEAR,f=Y[0];
+const Y=window.NEWEST,f=Y[0],HE=t=>/^[\u0590-\u05ff]/.test(t)?`<b lang="he" dir="rtl">${t}</b>`:`<b>${t}</b>`;
 $('v1').href=url(f[0]);$('v1').dataset.yt=f[0];
-$('v1').innerHTML=`<span class="th"><img src="pic/${f[0]}.webp" alt="" width="800" height="450">${PB}<i>${f[2]}</i></span><span><b>${f[1]}</b><em>${f[3]} views</em><span class="btn">Watch the full video</span></span>`;
-const card=v=>`<a class="v" ${at(v[4]||v[0])}><span class="th"><img src="pic/${v[0]}.webp" alt="" loading="lazy" width="800" height="450"><i>${v[2]}</i></span><b>${v[1]}</b><em>${v[4]?'Plays here, with his words':v[3]+' views'}</em></a>`;
-$('vg').innerHTML=Y.slice(1).map(card).join('');$('vc').innerHTML=window.CLASSIC.map(card).join('');
+$('v1').innerHTML=`<span class="th"><img src="pic/${f[0]}.webp" alt="" width="800" height="450">${PB}<i>${f[2]}</i></span><span><em class="nw">${f[3]}</em>${HE(f[1])}<span class="btn">Watch the full video</span></span>`;
+const card=v=>`<a class="v" ${at(v[0])}><span class="th"><img src="pic/${v[0]}.webp" alt="" loading="lazy" width="800" height="450"><i>${v[2]}</i></span>${HE(v[1])}${v[3]?`<em>${v[3]}</em>`:''}</a>`;
+$('vg').innerHTML=Y.slice(1).map(card).join('');$('vc').innerHTML=window.POPULAR.map(card).join('');
 
 /* his own words: real footage, silent until tapped */
 D.querySelectorAll('.clip').forEach(c=>{const k=c.dataset.c,o=window.CLIPS[k],about=c.id==='about';c.setAttribute('data-s','');c.style.setProperty('--ox',{almah:'44%',trinity:'64%',bible:'50%',hotel:'48%'}[k]);
@@ -66,7 +66,7 @@ drawS();
 /* the big player: every YouTube video and every lecture opens here, on top of the page. Nobody is sent away.
    YouTube and his sound files play once window.YOUTUBE_HERE is true (the real site); this sandbox cannot load them, so it says so.
    YouTube's own player, with no autoplay: YouTube's help pages say autoplayed embeds add no views, and the ads pay the video's owner (read Dec 28, 2026). */
-const PIC=new Set([...window.YEAR,...window.CLASSIC,...window.WATCH.flatMap(g=>g[3])].map(v=>v[0]).concat('JiBGqTZfCkY','uzfc4u_zeeM','S8af-NXROnI'));
+const PIC=new Set([...window.NEWEST,...window.POPULAR,...window.WATCH.flatMap(g=>g[3])].map(v=>v[0]).concat('JiBGqTZfCkY','uzfc4u_zeeM','S8af-NXROnI'));
 const tv=$('tv');let from=null;
 const shut=()=>{if(tv.hidden)return;tv.hidden=true;$('tvp').innerHTML='';R.style.overflow='';if(from&&from.isConnected)from.focus({preventScroll:true});from=null};
 const open=a=>{hushAll();D.querySelectorAll('video.fv,#fv').forEach(v=>v.pause());from=a;const y=a.dataset.yt,b=a.querySelector('b'),t=(b||a).textContent.trim(),p=$('tvp');$('tvt').textContent=t;
@@ -83,7 +83,7 @@ D.addEventListener('keydown',e=>{if(tv.hidden)return;if(e.key==='Escape')shut();
 const WV=Object.fromEntries(window.WATCH.flatMap(g=>g[3]).map(v=>[v[0],v]));Object.assign(WV,{JiBGqTZfCkY:['JiBGqTZfCkY','He helps a man who is struggling to leave Christianity','14 min',''],uzfc4u_zeeM:['uzfc4u_zeeM','The church converted these Jews. Now they’re coming back.','7 min','']});
 const wc=v=>`<a class="v" ${at(v[0])}><span class="th"><img src="pic/${v[0]}.webp" alt="" loading="lazy" width="640" height="360">${v[2]?`<i>${v[2]}</i>`:''}${PB}</span><b>${v[1]}</b>${v[3]?`<em>${v[3]}</em>`:''}</a>`;
 $('wl').innerHTML=window.WATCH.map(g=>`<section class="wg" id="w-${g[0]}"><h2>${g[1]}</h2><p>${g[2]}</p><div class="wgr">${g[3].map(wc).join('')}</div></section>`).join('');
-$('wj').innerHTML=window.WATCH.map(g=>`<button data-w="${g[0]}">${g[0]==='nations'?'Noahides and leaving':g[0]==='answers'?'Answers':g[0]==='stories'?'Stories':'Debates'}</button>`).join('');
+$('wj').innerHTML=window.WATCH.map(g=>`<button data-w="${g[0]}">${g[0]==='nations'?'Noahides and leaving':g[0]==='answers'?'Answers':g[0]==='stories'?'Stories':g[0]==='more'?'Favorites':'Debates'}</button>`).join('');
 $('wj').onclick=e=>{const b=e.target.closest('button');if(b)$('w-'+b.dataset.w).scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
 
 /* start here: one path for each kind of visitor */

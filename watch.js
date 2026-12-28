@@ -35,7 +35,21 @@ window.WATCH=[
 ['d1OEDjoxpCU','The laws of Noah and the Ten Commandments','26 min','A lecture in Jakarta.','','noahide seven laws ten commandments jakarta'],
 ['Q1oZTqysWF8','What should a former Christian believe about Jesus?','','He answers a caller.','','former christian believe'],
 ['QDvPhB3f_hc','Is converting to Judaism hard?','','An honest look at the road.','','conversion convert giyur'],
-['2P1cCQI8ho8','Do you want to convert to Judaism?','39 min','He walks through it, step by step.','','conversion convert giyur']]]];
+['2P1cCQI8ho8','Do you want to convert to Judaism?','39 min','He walks through it, step by step.','','conversion convert giyur']]],
+['more','More favorites','More of his most watched full-length videos.',[
+['CeZxdF9Ktrs','Christian Presses Rabbi Singer on Third Temple! Jesus, Paul & Donald Trump?','1:00:43','106,000 views','','favorite popular'],
+['F8Xu75MoVS0','Is Jesus the Messiah? Christian Presses Rabbi Singer, Watch What Happens','1:05:15','103,000 views','','favorite popular'],
+['yfekjaMhxnw','Student Challenges Rabbi Singer: Prove Jesus Can’t Be God','10:51','93,000 views','','favorite popular'],
+['gHDoScikkCE','Christian Claims Isaiah Proves the Trinity. Rabbi Singer Exposes the Error!','20:52','85,000 views','','favorite popular'],
+['otk9L7YS0ZQ','Catholic Bishop: “Judaism Is False and Church Rejects Israel!” Rabbi Singer Responds','17:50','72,000 views','','favorite popular'],
+['CStsi-WxmsI','Outrageous Priest! Jews Are Worse Than Muslims Because They Reject Jesus!','11:41','68,000 views','','favorite popular'],
+['4evL4lvuB_I','Reform Judaism is Facing an Existential Crisis!','26:23','67,000 views','','favorite popular'],
+['9l-TbSmBAEk','Rabbi Singer Reveals: Ezekiel’s Gog Prophecy Is Unfolding Now','32:01','65,000 views','','favorite popular'],
+['DaDRPJ8dPqE','Who invented the Trinity? What happened at the Council of Nicaea?','8:04','178,000 views','','favorite popular'],
+['chdkkSViRUc','Audience challenges Rabbi Tovia Singer: ‘Name a Christian corruption of Jewish and Christian Bible’','13:31','149,000 views','','favorite popular'],
+['nccgvYFOw7k','What Will the Messiah do in the Third Temple?','17:07','135,000 views','','favorite popular'],
+['2P1cCQI8ho8','Do You Want to Convert to Judaism? Watch Rabbi Tovia Singer Explore This Spiritual Journey','39:00','117,000 views','','favorite popular'],
+['XBSOaeIkzMc','Isaiah 24-27: The Final Apocalypse is Near!','58:08','69,000 views','','favorite popular']]]];
 
 /* one path for each kind of visitor: [address, name, line, picture, page heading, page line, steps].
    A step: [heading, line, kind, items]. Kinds: v video ids, r pages, s a shorts topic, a a question to ask */
