@@ -85,7 +85,7 @@ window.NEWS=[
 {f:'n-david',t:'King David’s two words',g:'Sin and forgiveness',d:'II Samuel 12:13, and no excuses',l:'0:28',v:'jww4GkyaQ30'},
 {f:'n-lamb',t:'The Passover lamb was not for sin',g:'Sin and forgiveness',d:'Exodus 12 beside John 19',l:'0:33',v:'tar1K5mlXkE'},
 {f:'n-alone',t:'Did you ever feel alone?',g:'Love and respect',d:'King David, in Psalms 22 and 23',l:'0:34',v:'-uGcl4SmcM4'},
-{f:'n-nazareth',t:'Where did Mary and Joseph come from?',g:'The Christian Bible',d:'Luke and Matthew, side by side',l:'0:47'},
+{f:'n-nazareth',t:'Where did Mary and Joseph come from?',g:'The Christian Bible',d:'Luke and Matthew, side by side',l:'0:47',v:'AptejGOtDw0'},
 {f:'n-pastor',t:'Ask your pastor one question',g:'Trinity',d:'How many people understand the Trinity?',l:'0:37',v:'cSIIYoGezrI'},
 {f:'n-iamgod',t:'Does Jesus say “I am God”?',g:'Trinity',d:'The signature test, from a bank teller',l:'0:55',v:'gHDoScikkCE'},
 {f:'n-king',t:'God forgave the worst king',g:'Sin and forgiveness',d:'King Menasha, in 2 Chronicles 33',l:'0:49',v:'5mIS9Ispf-Y'},
@@ -111,7 +111,7 @@ window.NEWS=[
 {f:'n-paul',t:'Did Paul keep the Torah?',g:'The Christian Bible',d:'“Paul’s head was in Athens, not Jerusalem.”',l:'0:42',v:'6gAEdbQSq0M'},
 {f:'n-daniel9',t:'Did Daniel 9 predict Jesus?',g:'Messiah',d:'What the Hebrew says about the anointed one',l:'0:47',v:'hRW0Aj8ocug'},
 {f:'n-john',t:'John changed one word',g:'The Christian Bible',d:'Zechariah 12:10 beside John 19:37',l:'0:42',v:'tar1K5mlXkE'},
-{f:'n-hercules',t:'What about Hercules?',g:'Virgin birth',d:'Sons of gods in the Roman world',l:'0:44'}];
+{f:'n-hercules',t:'What about Hercules?',g:'Virgin birth',d:'Sons of gods in the Roman world',l:'0:44',v:'AptejGOtDw0'}];
 
 /* His own published Shorts, YouTube views on December 23, 2026 */
 window.OWN=[
@@ -125,6 +125,59 @@ window.OWN=[
 ['IyHFmHmNvco','The Trinity Doctrine Invented by the Church','Trinity','85,000'],
 ['iBHPco6vJFo','Hot Debate: How the Church Rewrote Isaiah 53 so you think it’s about Jesus!','Isaiah 53','46,000'],
 ['RmRTJ6pWoMU','Jesus Cannot Die for Your Sins!','Sin and forgiveness','45,000']];
+
+/* When each video came out and its views, read on YouTube December 28, 2026, 1:25 PM New York time.
+   Shorts on All: newest first. In a topic: most watched first. A new short has no views yet, so it goes by the full video it was cut from. */
+window.VID={'nmigjcdPou4':['2026-05-03T16:29',34651],
+'jkYncq-JQmE':['2026-06-17T16:38',6843],
+'uQfKE5BaWSg':['2026-06-01T15:20',13986],
+'J5LEnGSDQfo':['2026-06-11T16:14',5431],
+'Ym4rMUU8zOg':['2026-06-29T17:03',19768],
+'-QQj_JzPNOU':['2026-08-27T16:14',33156],
+'CStsi-WxmsI':['2026-10-27T15:01',68127],
+'GPG4B8vvKmE':['2026-07-13T17:31',15604],
+'fDpGebWi-sc':['2026-07-12T17:21',15894],
+'jww4GkyaQ30':['2026-08-24T16:37',41289],
+'rCFWoHXT_Ps':['2026-07-05T17:39',38070],
+'HJOWc4TiZmg':['2026-06-24T15:26',10125],
+'tar1K5mlXkE':['2026-03-22T17:07',13783],
+'ZYsz_3z6npk':['2025-09-22T07:58',8707],
+'pCkn9X19o80':['2026-12-07T10:00',4886],
+'lju84Nfvl20':['2026-08-31T15:37',15086],
+'Rukrg3vObVI':['2024-07-20T15:39',110108],
+'iRkk-94vlX4':['2026-08-26T16:34',12059],
+'NXbzUUXHg3o':['2026-05-17T15:58',35344],
+'5mIS9Ispf-Y':['2026-04-17T09:30',16426],
+'q_DZxTXyaFM':['2026-11-22T10:00',5783],
+'ma7SucU_t_A':['2026-10-31T16:07',19039],
+'gHDoScikkCE':['2026-05-31T15:55',85207],
+'sEQPt_WFZHc':['2026-04-18T14:06',11196],
+'hoBbOWClvms':['2026-11-18T17:36',20285],
+'ILv-cV5hmGU':['2026-11-17T13:50',16853],
+'g2JRYB_Ns-s':['2026-08-25T15:58',37678],
+'t5BvdvRYrGU':['2026-06-10T14:33',4505],
+'GYCpYOkdECs':['2026-11-28T13:15',18089],
+'loq0po9kSsQ':['2026-11-25T08:55',13247],
+'-uGcl4SmcM4':['2025-01-15T15:00',15033],
+'AptejGOtDw0':['2023-12-04T14:56',20083],
+'cSIIYoGezrI':['2025-09-11T17:00',21562],
+'1kJarRIq_No':['2026-12-03T12:52',42740],
+'UfxkjrK9rhw':['2025-12-23T16:21',6222],
+'aaPIIZ9HMq4':['2026-09-05T10:30',10403],
+'ma8aUDkcNjw':['2026-12-01T16:04',20593],
+'zW06bNsS6tk':['2026-12-08T16:37',12717],
+'6gAEdbQSq0M':['2026-12-12T14:42',7275],
+'hRW0Aj8ocug':['2026-12-05T09:00',7475],
+'XuzK5unCZxA':['2023-09-20T16:32',343915],
+'cqzS36cArxc':['2023-04-08T15:34',169973],
+'O8FfKX1-H60':['2023-04-21T07:55',169030],
+'PiQZIuJupAA':['2025-09-28T16:33',101953],
+'_sSPBuOALaw':['2025-08-11T14:26',100871],
+'xCXDrENSzh4':['2023-05-07T18:06',97229],
+'UwziP2fFkzU':['2026-05-04T13:45',87232],
+'IyHFmHmNvco':['2023-07-20T16:51',85681],
+'iBHPco6vJFo':['2025-12-31T09:04',46161],
+'RmRTJ6pWoMU':['2025-09-04T17:04',44864]};
 
 /* Full-length videos, read on his YouTube channel December 28, 2026, 1:12 PM New York time.
    NEWEST: in order of release, newest first; the first one is the large one. To add a new video, put its line on top.

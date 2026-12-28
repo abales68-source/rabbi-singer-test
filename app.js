@@ -26,18 +26,19 @@ const vis=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 D.querySelectorAll('.clip video').forEach(v=>vis.observe(v));
 const hushAll=()=>{D.querySelectorAll('.clip.on video').forEach(quiet);D.querySelectorAll('.s.on').forEach(stop)};
 
-/* shorts: sorted by topic, two rows at a time, a page control below. Every short plays in its own place.
+/* shorts: All is newest first, a topic is most watched first (window.VID in data.js). Two rows at a time, a page control below. Every short plays in its own place.
    A line in data.js with y:'YouTube id' plays from YouTube inside the page once window.YOUTUBE_HERE is true; until then its own file plays. */
 const YT=window.YOUTUBE_HERE,YF=Object.fromEntries(window.NEWS.filter(n=>n.y).map(n=>[n.f,n.y]));
 const G=window.SHORT_TOPICS,rank=g=>G.includes(g)?G.indexOf(g):G.length;
-const S=[...window.NEWS,...window.OWN.map(o=>({y:o[0],t:o[1],g:o[2],w:o[3]}))].map((s,i)=>[s,i]).sort((x,y)=>rank(x[0].g)-rank(y[0].g)||x[1]-y[1]).map(x=>x[0]);
+const VD=window.VID,vd=s=>VD[s.y]||VD[s.v]||['',0],S=[...window.NEWS,...window.OWN.map(o=>({y:o[0],t:o[1],g:o[2],w:o[3]}))].map((s,i)=>[s,i]).sort((x,y)=>rank(x[0].g)-rank(y[0].g)||x[1]-y[1]).map(x=>x[0]);
+const newest=[...S].sort((a,b)=>vd(b)[0]<vd(a)[0]?-1:vd(b)[0]>vd(a)[0]?1:0),liked=[...S].sort((a,b)=>vd(b)[1]-vd(a)[1]);
 const T=['All',...new Set(S.map(s=>s.g))];let topic='All',first=0;
 const reel=$('reel'),pg=$('pgs'),cols=()=>innerWidth<620?2:innerWidth<900?3:innerWidth<1120?4:5;
 const slots=(n,c,m)=>{if(n<=m)return[...Array(n).keys()];const k=m-4,l=Math.max(1,Math.min(n-1-k,c-(k>>1)));
 if(c<m-2)return[...Array(m-2).keys(),-1,n-1];if(c>n-m+1)return[0,-1,...Array.from({length:m-2},(_,i)=>n-m+2+i)];return[0,-1,...Array.from({length:k},(_,i)=>l+i),-1,n-1]};
 const arw=(d,t,off)=>`<button class="ar" data-p="${d}" aria-label="${t}"${off?' disabled':''}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="${t[0]==='P'?'M14 3l-8 8 8 8':'M8 3l8 8-8 8'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 const tile=s=>`<article class="s"${s.f?` data-f="${s.f}"`:''}${s.y?` data-y="${s.y}"`:''}><button class="fr" aria-label="Play here: ${s.t}"><img src="${s.f?`media/${s.f}.jpg`:`pic/${s.y}.webp`}" alt="" loading="lazy" width="720" height="1280">${PB}</button><div class="tx"><em>${s.g}${s.l?', '+s.l:''}</em><b>${s.t}</b><p>${s.d||s.w+' views on YouTube'}</p></div></article>`;
-const drawS=()=>{const F=S.filter(s=>topic==='All'||s.g===topic),c=cols(),per=c*2,n=Math.ceil(F.length/per),p=Math.min(n-1,Math.floor(first/per));first=p*per;
+const drawS=()=>{const F=topic==='All'?newest:liked.filter(s=>s.g===topic),c=cols(),per=c*2,n=Math.ceil(F.length/per),p=Math.min(n-1,Math.floor(first/per));first=p*per;
 reel.style.setProperty('--cols',c);reel.innerHTML=F.slice(first,first+per).map(tile).join('');
 $('sc').innerHTML=T.map(t=>`<button data-t="${t}" aria-pressed="${t===topic}">${t} <i>${t==='All'?S.length:S.filter(s=>s.g===t).length}</i></button>`).join('');
 pg.hidden=n<2;pg.innerHTML=arw(p-1,'Previous shorts',!p)+slots(n,p,c<3?5:9).map(k=>k<0?'<span aria-hidden="true">…</span>':`<button data-p="${k}" aria-label="Page ${k+1} of ${n}"${k===p?' aria-current="page"':''}>${k+1}</button>`).join('')+arw(p+1,'Next shorts',p===n-1);
